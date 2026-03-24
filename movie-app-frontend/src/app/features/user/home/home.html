@@ -1,0 +1,56 @@
+<div class="home-layout">
+    <section class="top-section">
+        <div class="container top-section-content">
+            <div class="welcome-box">
+                <h2>Welcome back, <span class="highlight">{{userName()}}</span></h2>
+            </div>
+            <div class="search-group-wrapper">
+                <div class="search-group">
+                  <select #searchType class="search-select">
+                    <option value="title">Title</option>
+                    <option value="year">Year</option>
+                    <option value="id">IMDb ID</option>
+                  </select>
+                </div>
+                    
+                <div class="search-input-wrapper">
+                  <input 
+                  type="text" 
+                  #searchInput
+                  [placeholder]="'Search by ' + searchType.value + '...'" 
+                  (keyup.enter)="onSearch(searchInput.value, searchType.value)">
+                  <i class="fa-solid fa-magnifying-glass search-icon" (click)="onSearch(searchInput.value, searchType.value)"></i>
+                </div>
+            </div>
+            <button 
+                class="fav-filter-btn" 
+                [class.active-filter]="showingFavorites()" 
+                (click)="toggleFavoritesFilter()">
+                
+                <i class="fa-solid" [ngClass]="showingFavorites() ? 'fa-house' : 'fa-heart'"></i>
+                {{ showingFavorites() ? 'Back to All Movies' : 'My Favorites' }}
+            </button>
+        </div>
+    </section>
+     
+  <main class="movies-section">
+  <div class="container">
+    <div class="movies-grid">
+      @for (m of movies(); track m.imdbId) {
+        <app-movie-card 
+          [movie]="m" 
+          (toggleFavorite)="handleToggleFavorite($event)"
+          (click)="goToDetails(m.imdbId)" 
+          style="cursor: pointer; display: block;">
+        </app-movie-card>
+      }
+    </div>
+  </div>
+</main>
+  <div class="pagination-wrapper">
+    <app-pagination-button 
+      [currentPage]="currentPage()" 
+      [totalPages]="totalPages()" 
+      (pageChange)="loadMovies($event)">
+    </app-pagination-button>
+</div>

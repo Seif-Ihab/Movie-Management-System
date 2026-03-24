@@ -1,0 +1,21 @@
+@if (totalPages() > 0) {
+  <div class="pagination-container">
+    <button 
+      class="page-btn" 
+      [disabled]="currentPage() === 0" 
+      (click)="onPrev()">
+      <i class="fa-solid fa-chevron-left"></i> Previous
+    </button>
+
+    <span class="page-info">
+      Page <strong>{{ currentPage() + 1 }}</strong> of <strong>{{ totalPages() }}</strong>
+    </span>
+
+    <button 
+      class="page-btn" 
+      [disabled]="currentPage() >= totalPages() - 1" 
+      (click)="onNext()">
+      Next <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+}

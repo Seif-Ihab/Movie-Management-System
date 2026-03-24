@@ -1,0 +1,190 @@
+:host {
+  --primary: #4e73df;
+  --primary-hover: #2e59d9;
+  --success: #1cc88a;
+  --text-main: #2e3b4e;
+  --text-muted: #858796;
+  --bg-light: #f8f9fa;
+  --border-color: #eaecf4;
+  --shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.movies-container {
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  margin: 25px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+/* 1. Tabs Styling - شكل احترافي للمفاتيح */
+.mode-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 25px;
+  background: var(--bg-light);
+  padding: 5px;
+  border-radius: 10px;
+  width: fit-content;
+}
+
+.mode-tabs button {
+  padding: 10px 25px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mode-tabs button.active {
+  background: white;
+  color: var(--primary);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* 2. Input Card - منطقة الإدخال */
+.input-card {
+  background: #ffffff;
+  border: 2px dashed var(--border-color);
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  transition: border-color 0.3s;
+}
+
+.input-card:focus-within {
+  border-color: var(--primary);
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.custom-textarea {
+  width: 100%;
+  height: 140px;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-light);
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 0.9rem;
+  resize: vertical;
+  margin-bottom: 15px;
+  transition: all 0.3s;
+}
+
+.custom-textarea:focus {
+  outline: none;
+  background: white;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.1);
+}
+
+/* 3. Buttons - أزرار الأكشن */
+.btn-process {
+  background: var(--primary);
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+}
+
+.btn-process:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* 4. Preview Table - جدول المعاينة */
+.preview-section {
+  margin-top: 30px;
+  animation: slideUp 0.4s ease-out;
+}
+
+.preview-section h3 {
+  color: var(--text-main);
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.status-badge {
+  background: #e1f5fe;
+  color: #039be5;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.movie-title-text {
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+/* 5. Final Confirm Button */
+.btn-confirm {
+  background: var(--success);
+  color: white;
+  padding: 14px 40px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(28, 200, 138, 0.3);
+  transition: all 0.3s;
+}
+
+.btn-confirm:hover:not(:disabled) {
+  background: #17a673;
+  transform: scale(1.02);
+}
+
+.btn-confirm:disabled {
+  background: #eaecf4;
+  color: #a0a0a0;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Loader Animation */
+.loader {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #ffffff;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

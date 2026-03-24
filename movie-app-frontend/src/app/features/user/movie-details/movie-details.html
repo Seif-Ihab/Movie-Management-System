@@ -1,0 +1,77 @@
+<div class="details-page">
+  @if (!isLoading()) {
+    <div class="container">
+
+        <button type="button" class="back-btn" (click)="goBack()">
+          <i class="fa-solid fa-arrow-left"></i> Back to Movies list
+        </button>
+
+        @if (movie()) {
+          <div class="main-card">
+            <div class="left-side">
+              <img [src]="movie()?.Poster" [alt]="movie()?.Title" class="main-poster">
+            </div>
+
+            <div class="right-side">
+              <span class="type">{{ movie()?.Type | uppercase }}</span>
+              <div class="title-year">
+                <h1 class="movie-title">{{ movie()?.Title }}</h1>
+                <span class="release-year">({{ movie()?.Year }})</span>
+              </div>         
+              
+              <div class="sub-info">
+                <p class="genre">{{ movie()?.Genre }}</p>
+                <p class="runtime">{{ movie()?.Runtime }}</p>
+                <p class="rated">{{ movie()?.Rated }}+</p>
+              </div>
+
+              <div class="section-box">
+                <h3>The Story</h3>
+                <p class="plot-text">{{ movie()?.Plot }}</p>
+              </div>
+
+              <div class="info-grid">
+                <div class="info-item">
+                  <strong>Director</strong>
+                  <span>{{ movie()?.Director }}</span>
+                </div>
+                <div class="info-item">
+                  <strong>Main Cast</strong>
+                  <span>{{ movie()?.Actors }}</span>
+                </div>
+                <div class="info-item">
+                  <strong>Awards <i class="fa-solid fa-trophy"></i></strong>
+                  <span class="awards-text"> {{ movie()?.Awards }}</span>
+                </div>
+              </div>
+
+              <div class="rating-section">
+                <h3>Personal Rating</h3>
+                <div class="stars-container">
+                  @for (star of [1,2,3,4,5]; track star) {
+                    <i class="fa-star" 
+                      [class.fa-solid]="star <= (hoverRating() || currentRating())" 
+                      [class.fa-regular]="star > (hoverRating() || currentRating())"
+                      (mouseenter)="hoverRating.set(star)"
+                      (mouseleave)="hoverRating.set(0)"
+                      (click)="onRate(star)">
+                    </i>
+                  }
+                  <span class="imdb-info">
+                    <i class="fa-brands fa-imdb"></i> {{ movie()?.ImdbRating }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+    
+  </div>
+
+  } @else {
+    <div class="loading-screen">
+      <div class="loader-spinner"></div>
+      <p>Loading Movie Magic...</p>
+    </div>
+  }
+</div>

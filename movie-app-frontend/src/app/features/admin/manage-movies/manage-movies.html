@@ -1,0 +1,55 @@
+<div class="movies-container">
+  <div class="header-section">
+    <h2>Manage Movies</h2>
+    <p class="stats-text">Total Movies: <strong>{{ movies.length }}</strong></p>
+  </div>
+
+  <div class="table-responsive">
+    <table class="movie-table">
+      <thead>
+        <tr>
+          <th class="select-column">Select</th>
+          <th>Movie Details</th>
+          <th>IMDb ID</th>
+          <th class="actions-column">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (movie of movies; track movie.imdbId) {
+          <tr>
+            <td class="select-column">
+              <input type="checkbox" 
+                [checked]="selectedMovieIds.has(movie.imdbId)" 
+                (change)="toggleSelection(movie.imdbId)">
+            </td>
+            <td>
+              <div class="movie-title-container">
+                <span class="movie-title">{{ movie.title }}</span>
+                <span class="movie-year-badge">({{ movie.releaseYear || movie.year || 'N/A' }})</span>
+              </div>
+            </td>
+            <td><code class="imdb-tag">{{ movie.imdbId }}</code></td>
+            <td class="actions-column">
+              <div class="action-wrapper">
+                <button class="btn-delete-single" (click)="onDeleteSingle(movie.imdbId)">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (selectedMovieIds.size > 0) {
+    <div class="bulk-actions-container">
+      <div class="bulk-card">
+        <span>You have selected <strong>{{ selectedMovieIds.size }}</strong> movies</span>
+        <button class="btn-bulk-delete" (click)="deleteSelectedMovies()">
+          🗑️ Delete Selected
+        </button>
+      </div>
+    </div>
+  }
+</div>

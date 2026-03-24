@@ -1,0 +1,164 @@
+:host {
+  --primary: #4e73df;
+  --danger: #e74a3b;
+  --danger-soft: #fff1f0;
+  --danger-border: #ffccc7;
+  --text-main: #2e3b4e;
+  --text-muted: #858796;
+  --bg-light: #f8f9fa;
+  --border-color: #eaecf4;
+  --shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+}
+
+
+.movies-container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  margin: 20px;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.header-section {
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--bg-light);
+}
+
+.stats-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+
+.movie-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.movie-table th {
+  background: var(--bg-light);
+  padding: 15px;
+  color: var(--text-muted);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--border-color);
+  text-align: left; 
+}
+
+.movie-table td {
+  padding: 16px 15px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+  text-align: left;
+}
+
+
+.actions-column {
+  text-align: right !important; 
+  padding-right: 20px !important;
+}
+
+.action-wrapper {
+  display: flex;
+  justify-content: flex-end; 
+}
+
+.select-column {
+  width: 60px;
+  text-align: center !important;
+}
+
+.movie-title-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.movie-title {
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.movie-year-badge {
+  color: var(--text-muted);
+  background: var(--bg-light);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.imdb-tag {
+  background: #f1f3f5;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-weight: 600;
+  color: #495057;
+  font-size: 0.85rem;
+  border: 1px solid #dee2e6;
+}
+
+.btn-delete-single {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-delete-single:hover {
+  background-color: var(--danger);
+  color: white;
+  border-color: var(--danger);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(231, 74, 59, 0.2);
+}
+
+.bulk-actions-container {
+  margin-top: 30px;
+}
+
+.bulk-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  background: #fffafa;
+  border: 1px dashed var(--danger-border);
+  border-radius: 12px;
+}
+
+.btn-bulk-delete {
+  background: var(--danger);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(231, 74, 59, 0.2);
+}
+
+.btn-bulk-delete:hover {
+  background: #be3827;
+  transform: scale(1.03);
+}
+
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 10px;
+}

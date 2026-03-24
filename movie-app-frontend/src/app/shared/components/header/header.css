@@ -1,0 +1,39 @@
+.main-header {
+  background: linear-gradient(to top, #121212 0%, #1976d2 100%);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 12px 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-container {
+  max-width: 90%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.logo{
+  cursor: default;
+}
+
+.logo h1 { font-size: 20px; cursor: pointer; }
+.logo h1 span { color: #ffca28; }
+
+.nav-btn {
+  background: #d32f2f;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-btn:hover { background: #b71c1c; }

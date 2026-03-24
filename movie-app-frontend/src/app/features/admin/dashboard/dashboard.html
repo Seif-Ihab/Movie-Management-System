@@ -1,0 +1,28 @@
+<div class="dashboard-wrapper">
+  <aside class="sidebar">
+    <div class="admin-info">
+      <img src="https://ui-avatars.com/api/?name={{adminName}}&background=random" alt="Admin">
+      <span>{{ adminName }}</span>
+      <small>System Administrator</small>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a routerLink="/admin" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="active">
+         <i class="icon">📊</i> Dashboard
+      </a>
+      <a routerLink="users" routerLinkActive="active">
+         <i class="icon">👥</i> Manage Users
+      </a>
+      <a routerLink="movies" routerLinkActive="active">
+         <i class="icon">🎬</i> Manage Movies
+      </a>
+      <a routerLink="get-movies" routerLinkActive="active">
+         <i class="icon">📥</i> Get Movies
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

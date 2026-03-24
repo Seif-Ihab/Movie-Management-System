@@ -1,0 +1,36 @@
+<div class="login-wrapper">
+  <div class="login-card">
+
+  <h2>Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      
+    <div class="form-group">
+      <div class="input-wrapper">
+        <input type="text" formControlName="username" placeholder=" " id="username" name="username" required />
+        <label for="username">Username</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <div class="input-wrapper">
+        <input type="password" formControlName="password" placeholder=" " id="password" name="password" required />
+        <label for="password">Password</label>
+      </div>
+    </div>
+
+    @if (errorMessage) {
+      <div class="error-text">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <button type="submit" class="login-btn">Login</button>
+  </form>
+
+  <p class="switch-to-register">
+    Don't have an account? <button (click)="toSignup()">Create an account</button>
+  </p>
+
+  </div>   
+</div>

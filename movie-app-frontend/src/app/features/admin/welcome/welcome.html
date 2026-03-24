@@ -1,0 +1,35 @@
+<div class="welcome-container">
+  <div class="welcome-header">
+    <h1>Welcome back, <span class="highlight">{{ adminName }}</span>! 👋</h1>
+    <p>Here's what's happening with your movie platform today.</p>
+  </div>
+
+  <div class="stats-grid">
+    @for (item of stats; track item.label) {
+      <div class="stat-card" [style.border-left-color]="item.color">
+        <div class="stat-content">
+          <p class="stat-label">{{ item.label }}</p>
+          <h2 class="stat-value">{{ item.value }}</h2>
+        </div>
+        <div class="stat-icon" [style.background-color]="item.color + '22'" [style.color]="item.color">
+          {{ item.icon }}
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="quick-actions">
+  <h3>Quick Actions</h3>
+  <div class="actions-buttons">
+    
+    <button class="btn-action" routerLink="/admin/get-movies">
+      Add New Movie
+    </button>
+
+    <button class="btn-action secondary" routerLink="/admin/users">
+      Manage Users
+    </button>
+
+  </div>
+</div>
+</div>

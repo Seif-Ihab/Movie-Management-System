@@ -1,0 +1,13 @@
+<header class="main-header">
+  <div class="header-container">
+    <div class="logo" [routerLink]="authService.isLoggedIn() ? '/home' : '/login'">
+      <h1>🎬 Movie<span>App</span></h1>
+    </div>
+
+    <nav class="nav-links">
+      @if (!isAuthPage() && authService.isLoggedIn()) {
+        <button (click)="onLogout()" class="nav-btn logout-btn">Logout</button>
+      }
+    </nav>
+  </div>
+</header>

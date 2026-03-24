@@ -1,0 +1,46 @@
+<div class="users-container">
+  <div class="header-section">
+    <h2>Manage Users</h2>
+    <p>Total Users: {{ users.length }}</p>
+  </div>
+
+  <div class="table-responsive">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users; track user.id) {
+          <tr>
+            <td>
+              <div class="user-info">
+                <img [src]="'https://ui-avatars.com/api/?name=' + user.username + '&background=random'" alt="avatar">
+                <span>{{ user.username }}</span> 
+              </div>
+            </td>
+            <td>{{ user.email }}</td>
+            <td><span class="role-badge" [class]="user.role">{{ user.role }}</span></td>
+            <td>
+              @if (user.id != currentUserId) { 
+                <button class="btn-action btn-delete" (click)="onDelete(user.id)">Delete</button>
+                <button class="btn-action" 
+                        [class.btn-demote]="user.role === 'ADMIN'" 
+                        [class.btn-promote]="user.role !== 'ADMIN'"
+                        (click)="toggleRole(user)">
+                  {{ user.role === 'ADMIN' ? 'Make User' : 'Make Admin' }}
+                </button>
+              } @else {
+                <span class="current-user-tag">It's You ✨</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

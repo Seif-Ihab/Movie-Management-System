@@ -1,0 +1,81 @@
+<div class="movies-container">
+  <div class="header-section">
+    <h2>Get & Import Movies</h2>
+    <p class="stats-text">Import movies directly to your database via IMDb ID or Title.</p>
+  </div>
+
+  <div class="mode-tabs">
+    <button [class.active]="importMode === 'imdb'" (click)="importMode = 'imdb'">By IMDb ID</button>
+    <button [class.active]="importMode === 'title'" (click)="importMode = 'title'">By Title & Year</button>
+  </div>
+
+  <div class="input-card">
+    <label class="input-label">
+      @if (importMode === 'imdb') {
+        Enter IDs (Separated by comma)
+      } @else {
+        Enter Movies as Name(Year), Name(Year)...
+      }
+    </label>
+    
+    <textarea 
+      [(ngModel)]="inputText" 
+      [placeholder]="importMode === 'imdb' ? 'tt1375666, tt0816692' : 'Inception(2010), Interstellar(2014)'"
+      class="custom-textarea">
+    </textarea>
+    
+    <button class="btn-process" (click)="processInput()">
+      <span>🔍</span> Process List
+    </button>
+  </div>
+
+  @if (previewList.length > 0) {
+    <div class="preview-section fade-in">
+      <h3>Review Before Import</h3>
+      <table class="movie-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>
+              @if (importMode === 'imdb') { IMDb ID } @else { Title }
+            </th>
+            <th>
+              @if (importMode === 'imdb') { Status } @else { Year }
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of previewList; track $index) {
+            <tr>
+              <td>{{ $index + 1 }}</td>
+              <td>
+                @if (importMode === 'title') {
+                  <strong class="movie-title-text">{{ item.title }}</strong>
+                } @else {
+                  <code class="imdb-tag">{{ item.imdbId }}</code>
+                }
+              </td>
+              <td>
+                @if (importMode === 'title') {
+                  <span class="movie-year-badge">{{ item.year }}</span>
+                } @else {
+                  <span class="status-badge">Ready to fetch</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <div class="action-bar">
+        <button class="btn-confirm" [disabled]="isLoading" (click)="confirmImport()">
+          @if (isLoading) {
+            <span class="loader"></span> Importing...
+          } @else {
+            🚀 Confirm & Save to Database
+          }
+        </button>
+      </div>
+    </div>
+  }
+</div>

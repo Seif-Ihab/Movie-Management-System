@@ -1,0 +1,29 @@
+<div class="movie-card">
+  <div class="poster-container" (click)="goToDetails()">
+    <img [src]="movie().poster" [alt]="movie().title" class="movie-poster">
+    
+    <div class="rating-badge">
+      ⭐ {{ movie().imdbRating }}
+    </div>
+
+    <button class="fav-btn" [class.active]="movie().favorite" (click)="onToggleFav($event)">
+      <i class="fa-solid fa-heart"></i>
+    </button>
+  </div>
+
+  <div class="movie-info">
+    <div class="meta-data">
+        <div class="title-year">
+            <span class="movie-title">{{ movie().title }}</span>
+            <span class="year">({{ movie().year }})</span>
+        </div>
+        <span class="type">{{ movie().type }}</span>
+    </div>
+
+    <p class="plot-text">{{ movie().plot }}</p>
+    
+    <div class="actors-list">
+      <strong>Actors:</strong> {{ movie().actors }}
+    </div>
+  </div>
+</div>

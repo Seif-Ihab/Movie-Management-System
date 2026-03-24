@@ -1,0 +1,156 @@
+.container {
+  max-width: 1200px; 
+  margin: 0 auto;    
+  padding: 0 20px;
+}
+
+.details-page{
+  background-color: #121212;
+  min-height: 100vh;
+  padding-top: 100px;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px); 
+    margin-bottom: 25px;
+    width: fit-content;
+}
+
+.back-btn i {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #1976d2; 
+    box-shadow: 0 0 15px rgba(0, 252, 135, 0.2);
+    transform: translateY(-2px); 
+}
+
+.back-btn:hover i {
+      color: #1976d2; 
+    transform: translateX(-5px); 
+}
+
+.main-card {
+    display: flex;
+    gap: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+.left-side {
+    flex: 1; 
+    max-width: 350px;
+}
+
+.main-poster {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.right-side {
+    flex: 2;
+    color: white;
+}
+
+.type {
+    font-size: 0.9rem;
+    color: #ccc;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.title-year {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.release-year {
+    font-size: 1.2rem;
+    color: #1976d2;
+}
+
+.sub-info {
+  width: 100%;
+  color: #ccc;
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.section-box{
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.plot-text {
+    color: #ccc;
+    margin-top: 10px;
+}
+
+.info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.info-item strong {
+    padding-right: 20px;
+}
+
+.info-item strong i{
+  color: yellow;
+}
+
+.info-item span {
+    color: #ccc;
+}
+
+.rating-section h3 {
+    margin-bottom: 15px;
+}
+
+.stars-container{
+  cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stars-container i {
+    font-size: 1.5rem;
+    color: #ffcc00;
+    transition: transform 0.2s ease;
+}
+
+
+/* responsive */
+@media (max-width: 900px) {
+    .main-card {
+        flex-direction: column;
+        align-items: center;
+    }
+}
